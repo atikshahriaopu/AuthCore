@@ -3,7 +3,6 @@ package user_management_system.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import user_management_system.entity.User;
-import user_management_system.repository.UserRepository;
 import user_management_system.service.UserService;
 
 @RestController
@@ -15,5 +14,9 @@ public class AuthController {
     @PostMapping("/register")
     public User register(@RequestBody User user) {
         return userService.register(user);
+    }
+    @PostMapping("/login")
+    public String login(@RequestBody User user) {
+        return userService.login(user.getPassword(), user.getEmail());
     }
 }
