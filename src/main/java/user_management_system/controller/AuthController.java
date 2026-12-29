@@ -1,8 +1,11 @@
 package user_management_system.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import user_management_system.entity.User;
+import user_management_system.dto.LoginRequest;
+import user_management_system.dto.RegisterRequest;
+import user_management_system.dto.UserResponse;
 import user_management_system.service.UserService;
 
 @RestController
@@ -12,12 +15,12 @@ public class AuthController {
     private UserService userService;
 
     @PostMapping("/register")
-    public User register(@RequestBody User user) {
-        return userService.register(user);
+    public UserResponse register(@Valid @RequestBody RegisterRequest request) {
+        return userService.register(request);
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody User user) {
-        return userService.login(user.getPassword(), user.getEmail());
+    public String login(@Valid @RequestBody LoginRequest request) {
+        return userService.login(request);
     }
 }
